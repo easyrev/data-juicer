@@ -203,9 +203,10 @@ def resolve_dataset_input(cfg, executor_type, *, issues=None):
 class DatasetBuilder(object):
     """Build and load the input selected by the recipe."""
 
-    def __init__(self, cfg: Namespace, executor_type: str = "default"):
+    def __init__(self, cfg: Namespace, executor_type: str = "default", *, sample_seed: int | None = None):
         self.cfg = cfg
         self.executor_type = executor_type
+        self.sample_seed = sample_seed
         resolved = resolve_dataset_input(cfg, executor_type)
         self.validators = [validator(config) for validator, config in resolved.validators]
         self.use_generated_dataset_config = resolved.source == "generated_dataset_config"
@@ -277,7 +278,7 @@ class DatasetBuilder(object):
 
             # do data sampling, if necessary
             if self.max_sample_num:
-                dataset = random_sample(dataset, weight, sample_num)
+                dataset = random_sample(dataset, weight, sample_num, seed=self.sample_seed)
 
             _datasets.append(dataset)
 
@@ -339,9 +340,20 @@ def parse_cli_datapath(dataset_path) -> Tuple[List[str], List[float]]:
     if not dataset_path or not dataset_path.strip():
         return [], []
 
+    # A single existing local path is already resolved by the CLI. Preserve
+    # spaces and Windows separators before tokenizing weighted path lists.
+    if os.path.exists(dataset_path):
+        return [dataset_path], [1.0]
+
     # Use shlex to properly handle quoted strings
     try:
-        tokens = shlex.split(dataset_path)
+        lexer = shlex.shlex(dataset_path, posix=True)
+        lexer.whitespace_split = True
+        lexer.commenters = ""
+        if os.name == "nt":
+            # On Windows a backslash is a path separator, even in weighted lists.
+            lexer.escape = ""
+        tokens = list(lexer)
     except ValueError as e:
         raise ValueError(f"Invalid dataset path format: {e}")
 
