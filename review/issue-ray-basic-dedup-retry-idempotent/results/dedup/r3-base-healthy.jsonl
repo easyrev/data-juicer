@@ -1,0 +1,1 @@
+{"tree": "dj-base", "mode": "healthy", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": false}

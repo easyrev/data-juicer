@@ -1,0 +1,12 @@
+2026-12-24 11:03:45,813	INFO logging.py:397 -- Registered dataset logger for dataset dataset_3_0
+2026-12-24 11:03:45,826	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_3_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-42_326697_53443/logs/ray-data
+2026-12-24 11:03:45,826	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_3_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(process_batch_arrow)] -> TaskPoolMapOperator[MapBatches(compute_stats_batched)]
+2026-12-24 11:03:45,836	INFO streaming_executor.py:682 -- [dataset]: A new progress UI is available. To enable, set `ray.data.DataContext.get_current().enable_rich_progress_bars = True` and `ray.data.DataContext.get_current().use_ray_tqdm = False`.
+2026-12-24 11:03:45,838	WARNING resource_manager.py:136 -- ⚠️  Ray's object store is configured to use only 0.8% of available memory (0.5GiB out of 60.6GiB total). For optimal Ray Data performance, we recommend setting the object store to at least 50% of available memory. You can do this by setting the 'object_store_memory' parameter when calling ray.init() or by setting the RAY_DEFAULT_OBJECT_STORE_MEMORY_PROPORTION environment variable.
+2026-12-24 11:03:47,640	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_3_0 execution finished in 1.81 seconds
+2026-12-24 11:03:47,673	INFO logging.py:397 -- Registered dataset logger for dataset dataset_5_0
+2026-12-24 11:03:47,675	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_5_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-42_326697_53443/logs/ray-data
+2026-12-24 11:03:47,676	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_5_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(filter_batch)]
+2026-12-24 11:03:48,547	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_5_0 execution finished in 0.87 seconds
+2026-12-24 11:03:48,549	INFO util.py:257 -- Exiting prefetcher's background thread
+{"tree": "dj-dedup", "mode": "healthy", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": false}

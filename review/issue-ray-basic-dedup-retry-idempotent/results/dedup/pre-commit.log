@@ -1,0 +1,37 @@
+[INFO] Initializing environment for https://github.com/PyCQA/isort.git.
+[INFO] Initializing environment for https://github.com/psf/black.
+[INFO] Initializing environment for https://github.com/pre-commit/pre-commit-hooks.
+[INFO] Initializing environment for https://github.com/PyCQA/flake8.
+[INFO] Initializing environment for https://github.com/PyCQA/flake8:flake8-pyproject,flake8-black==0.3.6,black==25.1.0.
+[INFO] Initializing environment for local:translators==6.0.1.
+[INFO] Initializing environment for https://github.com/Yelp/detect-secrets.
+[INFO] Installing environment for https://github.com/PyCQA/isort.git.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/psf/black.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/PyCQA/flake8.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for local.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/Yelp/detect-secrets.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+isort....................................................................Passed
+black....................................................................Passed
+trim trailing whitespace.................................................Passed
+check yaml...........................................(no files to check)Skipped
+fix end of files.........................................................Passed
+fix requirements.txt.................................(no files to check)Skipped
+check for merge conflicts................................................Passed
+fix python encoding pragma (deprecated)..................................Passed
+mixed line ending........................................................Passed
+flake8...................................................................Passed
+build OP doc.............................................................Passed
+Detect secrets...........................................................Passed

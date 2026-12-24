@@ -1,0 +1,57 @@
+/home/salamanca/dj-venv/lib/python3.11/site-packages/ray/_private/worker.py:2062: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+2026-12-24 11:03:56,084	INFO logging.py:397 -- Registered dataset logger for dataset dataset_5_0
+2026-12-24 11:03:56,094	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_5_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:03:56,095	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_5_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(process_batch_arrow)] -> TaskPoolMapOperator[MapBatches(compute_stats_batched)]
+2026-12-24 11:03:56,102	INFO streaming_executor.py:682 -- [dataset]: A new progress UI is available. To enable, set `ray.data.DataContext.get_current().enable_rich_progress_bars = True` and `ray.data.DataContext.get_current().use_ray_tqdm = False`.
+2026-12-24 11:03:56,104	WARNING resource_manager.py:136 -- ⚠️  Ray's object store is configured to use only 0.9% of available memory (0.6GiB out of 60.4GiB total). For optimal Ray Data performance, we recommend setting the object store to at least 50% of available memory. You can do this by setting the 'object_store_memory' parameter when calling ray.init() or by setting the RAY_DEFAULT_OBJECT_STORE_MEMORY_PROPORTION environment variable.
+2026-12-24 11:04:01,344	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_5_0 execution finished in 5.25 seconds
+2026-12-24 11:04:01,373	INFO logging.py:397 -- Registered dataset logger for dataset dataset_8_0
+2026-12-24 11:04:01,375	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_8_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:04:01,375	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_8_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(filter_batch)]
+2026-12-24 11:04:01,996	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_8_0 execution finished in 0.62 seconds
+2026-12-24 11:04:02,033	INFO logging.py:397 -- Registered dataset logger for dataset dataset_12_0
+2026-12-24 11:04:02,036	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_12_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:04:02,036	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_12_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(process_batch_arrow)] -> TaskPoolMapOperator[MapBatches(compute_stats_batched)]
+2026-12-24 11:04:07,510	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_12_0 execution finished in 5.47 seconds
+2026-12-24 11:04:07,540	INFO logging.py:397 -- Registered dataset logger for dataset dataset_15_0
+2026-12-24 11:04:07,542	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_15_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:04:07,542	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_15_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(filter_batch)]
+2026-12-24 11:04:08,157	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_15_0 execution finished in 0.61 seconds
+2026-12-24 11:04:08,199	INFO logging.py:397 -- Registered dataset logger for dataset dataset_19_0
+2026-12-24 11:04:08,201	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_19_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:04:08,201	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_19_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(process_batch_arrow)] -> TaskPoolMapOperator[MapBatches(compute_stats_batched)]
+2026-12-24 11:04:13,523	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_19_0 execution finished in 5.32 seconds
+2026-12-24 11:04:13,553	INFO logging.py:397 -- Registered dataset logger for dataset dataset_22_0
+2026-12-24 11:04:13,556	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_22_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:04:13,556	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_22_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(filter_batch)]
+2026-12-24 11:04:14,170	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_22_0 execution finished in 0.61 seconds
+2026-12-24 11:04:14,213	INFO logging.py:397 -- Registered dataset logger for dataset dataset_26_0
+2026-12-24 11:04:14,216	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_26_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:04:14,216	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_26_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(process_batch_arrow)] -> TaskPoolMapOperator[MapBatches(compute_stats_batched)]
+2026-12-24 11:04:19,535	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_26_0 execution finished in 5.32 seconds
+2026-12-24 11:04:19,562	INFO logging.py:397 -- Registered dataset logger for dataset dataset_29_0
+2026-12-24 11:04:19,564	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_29_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:04:19,564	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_29_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(filter_batch)]
+2026-12-24 11:04:20,169	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_29_0 execution finished in 0.60 seconds
+2026-12-24 11:04:20,211	INFO logging.py:397 -- Registered dataset logger for dataset dataset_33_0
+2026-12-24 11:04:20,213	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_33_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:04:20,213	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_33_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(process_batch_arrow)] -> TaskPoolMapOperator[MapBatches(compute_stats_batched)]
+2026-12-24 11:04:25,522	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_33_0 execution finished in 5.31 seconds
+2026-12-24 11:04:25,551	INFO logging.py:397 -- Registered dataset logger for dataset dataset_36_0
+2026-12-24 11:04:25,553	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_36_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:04:25,553	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_36_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(filter_batch)]
+2026-12-24 11:04:26,163	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_36_0 execution finished in 0.61 seconds
+2026-12-24 11:04:26,202	INFO logging.py:397 -- Registered dataset logger for dataset dataset_40_0
+2026-12-24 11:04:26,206	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_40_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:04:26,206	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_40_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(process_batch_arrow)] -> TaskPoolMapOperator[MapBatches(compute_stats_batched)]
+2026-12-24 11:04:31,362	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_40_0 execution finished in 5.16 seconds
+2026-12-24 11:04:31,391	INFO logging.py:397 -- Registered dataset logger for dataset dataset_43_0
+2026-12-24 11:04:31,394	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_43_0. Full logs are in /tmp/ray/session_2026-12-24_11-03-52_423492_54270/logs/ray-data
+2026-12-24 11:04:31,394	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_43_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(filter_batch)]
+2026-12-24 11:04:31,987	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_43_0 execution finished in 0.59 seconds
+[33m(raylet)[0m WARNING: 8 PYTHON worker processes have been started on node: f3a4d06f8964faab1f118ac1c46bd64fcfd5983a6f43e3679329e63c with address: 10.128.0.31. This could be a result of using a large number of actors, or due to tasks blocked in ray.get() calls (see https://github.com/ray-project/ray/issues/3644 for some discussion of workarounds).
+[33m(raylet)[0m WARNING: 12 PYTHON worker processes have been started on node: f3a4d06f8964faab1f118ac1c46bd64fcfd5983a6f43e3679329e63c with address: 10.128.0.31. This could be a result of using a large number of actors, or due to tasks blocked in ray.get() calls (see https://github.com/ray-project/ray/issues/3644 for some discussion of workarounds).
+[33m(raylet)[0m WARNING: 16 PYTHON worker processes have been started on node: f3a4d06f8964faab1f118ac1c46bd64fcfd5983a6f43e3679329e63c with address: 10.128.0.31. This could be a result of using a large number of actors, or due to tasks blocked in ray.get() calls (see https://github.com/ray-project/ray/issues/3644 for some discussion of workarounds).
+[33m(raylet)[0m WARNING: 20 PYTHON worker processes have been started on node: f3a4d06f8964faab1f118ac1c46bd64fcfd5983a6f43e3679329e63c with address: 10.128.0.31. This could be a result of using a large number of actors, or due to tasks blocked in ray.get() calls (see https://github.com/ray-project/ray/issues/3644 for some discussion of workarounds).
+{"tree": "dj-dedup", "rows": 400000, "median_s": 6.0, "all": [6.16, 6.01, 6.0, 5.99, 5.82], "kept": 100000}

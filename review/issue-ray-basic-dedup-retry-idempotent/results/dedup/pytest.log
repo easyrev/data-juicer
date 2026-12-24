@@ -1,0 +1,67 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /home/salamanca/dj-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/salamanca/dj-dedup
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0, anyio-4.16.0
+collecting ... collected 44 items
+
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_actor_batch_submits_only_touched_shards_and_forwards_claim PASSED [  2%]
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_dedup_set_replays_claims PASSED [  4%]
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_first_occurrences_only_are_submitted PASSED [  6%]
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_hash_error_skips_only_the_invalid_row PASSED [  9%]
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_multi_batch_worker_failure_preserves_claimed_rows PASSED [ 11%]
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_prepare_for_ray_execution_reuses_existing_actor_handles PASSED [ 13%]
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_redis_backend_requests_ray_materialization PASSED [ 15%]
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_redis_batch_idempotent_claim_uses_pipelined_setnx_and_get PASSED [ 18%]
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_redis_worker_pipelines_without_resetting_shared_state PASSED [ 20%]
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_task_claim_sequencing_across_batches_and_retries PASSED [ 22%]
+tests/ops/deduplicator/test_ray_document_deduplicator.py::RayDocumentDeduplicatorTest::test_batched_dedup_across_workers PASSED [ 25%]
+tests/ops/deduplicator/test_ray_document_deduplicator.py::RayDocumentDeduplicatorTest::test_batched_tracer_collects_only_duplicate_rows PASSED [ 27%]
+tests/ops/deduplicator/test_ray_document_deduplicator.py::RayDocumentDeduplicatorTest::test_chinese_deduplication PASSED [ 29%]
+tests/ops/deduplicator/test_ray_document_deduplicator.py::RayDocumentDeduplicatorTest::test_english_deduplication PASSED [ 31%]
+tests/ops/deduplicator/test_ray_document_deduplicator.py::RayDocumentDeduplicatorTest::test_ray_actor_backend_deduplicates_across_blocks PASSED [ 34%]
+tests/ops/deduplicator/test_ray_document_deduplicator.py::RayDocumentDeduplicatorTest::test_ray_actor_execution_mode_still_shares_dedup_sets PASSED [ 36%]
+tests/ops/deduplicator/test_ray_document_deduplicator.py::RayDocumentDeduplicatorTest::test_ray_basic_deduplicator_subclasses_share_dedup_sets 
+tests/ops/deduplicator/test_ray_document_deduplicator.py::RayDocumentDeduplicatorTest::test_ray_basic_deduplicator_subclasses_share_dedup_sets PASSED [ 38%]
+tests/ops/deduplicator/test_ray_document_deduplicator.py::RayDocumentDeduplicatorTest::test_repeated_execution_keeps_materialized_dedup_result PASSED [ 40%]
+tests/ops/deduplicator/test_ray_document_deduplicator.py::RayDocumentDeduplicatorTest::test_stats_export_does_not_consume_dedup_state_before_filter PASSED [ 43%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_1 PASSED [ 45%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_2 PASSED [ 47%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_3 PASSED [ 50%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_4 PASSED [ 52%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_5 PASSED [ 54%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_6 PASSED [ 56%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_7 PASSED [ 59%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_8 PASSED [ 61%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_byte_hash_parity PASSED [ 63%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_image_lifetime 
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_image_lifetime PASSED [ 65%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_missing_images_bypass_backend PASSED [ 68%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_no_image PASSED [ 70%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_order_and_repeated_slots PASSED [ 72%]
+tests/ops/deduplicator/test_ray_image_deduplicator.py::RayImageDeduplicatorTest::test_repeated_images_encoded_once PASSED [ 75%]
+tests/ops/deduplicator/test_ray_video_deduplicator.py::RayVideoDeduplicatorTest::test_1 PASSED [ 77%]
+tests/ops/deduplicator/test_ray_video_deduplicator.py::RayVideoDeduplicatorTest::test_2 PASSED [ 79%]
+tests/ops/deduplicator/test_ray_video_deduplicator.py::RayVideoDeduplicatorTest::test_3 PASSED [ 81%]
+tests/ops/deduplicator/test_ray_video_deduplicator.py::RayVideoDeduplicatorTest::test_4 PASSED [ 84%]
+tests/ops/deduplicator/test_ray_video_deduplicator.py::RayVideoDeduplicatorTest::test_5 PASSED [ 86%]
+tests/ops/deduplicator/test_ray_video_deduplicator.py::RayVideoDeduplicatorTest::test_byte_hash_parity PASSED [ 88%]
+tests/ops/deduplicator/test_ray_video_deduplicator.py::RayVideoDeduplicatorTest::test_corrupt_video_cleanup PASSED [ 90%]
+tests/ops/deduplicator/test_ray_video_deduplicator.py::RayVideoDeduplicatorTest::test_missing_videos_bypass_backend PASSED [ 93%]
+tests/ops/deduplicator/test_ray_video_deduplicator.py::RayVideoDeduplicatorTest::test_no_video PASSED [ 95%]
+tests/ops/deduplicator/test_ray_video_deduplicator.py::RayVideoDeduplicatorTest::test_order_and_repeated_slots PASSED [ 97%]
+tests/ops/deduplicator/test_ray_video_deduplicator.py::RayVideoDeduplicatorTest::test_video_context PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_multi_batch_worker_failure_preserves_claimed_rows
+  /home/salamanca/dj-venv/lib/python3.11/site-packages/ray/_private/worker.py:2062: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+    warnings.warn(
+
+tests/ops/deduplicator/test_ray_basic_deduplicator.py::RayBasicDeduplicatorTest::test_multi_batch_worker_failure_preserves_claimed_rows
+  /home/salamanca/dj-venv/lib/python3.11/site-packages/ray/data/_internal/execution/operators/task_pool_map_operator.py:169: UserWarning: The maximum number of concurrent tasks for 'MapBatches(compute_stats_batched)' is set to 2, but the operator only received 1 input(s). This means that the operator can launch at most 1 task(s), which is less than the concurrency limit. You might be able to increase the number of concurrent tasks by configuring `override_num_blocks` earlier in the pipeline.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========= 44 passed, 2 warnings, 5 subtests passed in 66.41s (0:01:06) =========
+[33m(raylet)[0m WARNING: 172 PYTHON worker processes have been started on node: b97cf45964308d9a373a61893df667593ad901f1170b45105995e1cd with address: 10.128.0.31. This could be a result of using a large number of actors, or due to tasks blocked in ray.get() calls (see https://github.com/ray-project/ray/issues/3644 for some discussion of workarounds).
