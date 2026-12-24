@@ -1,0 +1,1 @@
+{"tree": "dj-arrow", "shape": "emb", "op": "filter", "wall_s": 1.01, "udf_s": 0.27, "peak_worker_heap_mib": 147.05, "in_mib": 47.2, "out_mib": 47.3, "type_in": "fixed_size_list<item: float>[768]", "type_out": "fixed_size_list<item: float>[768]", "rows": 16000}

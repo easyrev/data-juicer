@@ -1,0 +1,1 @@
+{"tree": "dj-base", "shape": "blob", "op": "mapper", "wall_s": 0.54, "udf_s": 0.77, "peak_worker_heap_mib": 558.7, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}

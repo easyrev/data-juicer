@@ -1,0 +1,151 @@
+repros/1_dedup_healthy_wall.py: OK
+repros/1_dedup_worker_kill.py: OK
+repros/3_lance_vector_index.py: OK
+repros/3_untouched_columns.py: OK
+downloading uv 0.14.0 x86_64-unknown-linux-gnu
+installing to /home/salamanca/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (27.2MiB)
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+Using CPython 3.11.18
+Creating virtual environment at: dj-venv
+Activate with: source dj-venv/bin/activate
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/salamanca/dj-base/.git/
+From https://github.com/datajuicer/data-juicer
+ * branch            84cebb667bbdf770efe56dece268ee2f2c2b1c14 -> FETCH_HEAD
+HEAD is now at 84cebb6 fix(filter): align NSFW scores with duplicate image paths (#1476)
+From ../changes.bundle
+ * [new branch]      fix/ray-lazy-arrow-column-passthrough -> fix/ray-lazy-arrow-column-passthrough
+ * [new branch]      fix/ray-basic-dedup-retry-idempotent -> fix/ray-basic-dedup-retry-idempotent
+Preparing worktree (detached HEAD 093cdde)
+HEAD is now at 093cdde fix(deduplicator): make RayBasicDeduplicator key claims idempotent across task retries
+Preparing worktree (detached HEAD 594175b)
+HEAD is now at 594175b fix(ray): keep Arrow types of columns batched ops do not touch
+Using Python 3.11.18 environment at: /home/salamanca/dj-venv
+Resolved 126 packages in 2.30s
+   Building py-data-juicer @ file:///home/salamanca/dj-base
+   Building emoji==2.2.0
+Downloading pandas (12.2MiB)
+Downloading lz4 (1.3MiB)
+Downloading grpcio (7.1MiB)
+Downloading pillow (6.8MiB)
+Downloading cryptography (4.7MiB)
+Downloading pylance (91.8MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading aiohttp (1.8MiB)
+Downloading virtualenv (2.9MiB)
+Downloading py-spy (2.8MiB)
+Downloading hf-xet (4.2MiB)
+Downloading zstandard (5.3MiB)
+Downloading pyarrow (45.5MiB)
+Downloading pydeck (12.5MiB)
+Downloading av (32.5MiB)
+Downloading streamlit (11.0MiB)
+Downloading ray (68.9MiB)
+Downloading scipy (33.7MiB)
+Downloading pygments (1.2MiB)
+Downloading numpy (16.1MiB)
+   Building wget==3.2
+ Downloaded lz4
+ Downloaded pygments
+ Downloaded aiohttp
+ Downloaded pydantic-core
+      Built emoji==2.2.0
+ Downloaded virtualenv
+ Downloaded py-spy
+ Downloaded hf-xet
+      Built wget==3.2
+ Downloaded cryptography
+ Downloaded zstandard
+ Downloaded pillow
+ Downloaded grpcio
+ Downloaded streamlit
+ Downloaded pandas
+ Downloaded pydeck
+ Downloaded numpy
+ Downloaded av
+ Downloaded scipy
+ Downloaded pyarrow
+ Downloaded ray
+ Downloaded pylance
+error: Failed to build `py-data-juicer @ file:///home/salamanca/dj-base`
+  cause: The build backend returned an error
+  cause: Call to `hatchling.build.build_editable` failed (exit status: 1)
+
+         [stdout]
+         Compiling data_juicer/ops/deduplicator/tokenize.pyx because it changed.
+         [1/1] Cythonizing data_juicer/ops/deduplicator/tokenize.pyx
+
+         [stderr]
+         Traceback (most recent call last):
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/setuptools/_distutils/compilers/C/unix.py", line 325, in _compile
+             self.call(compiler_so_cxx + cc_args + [src, '-o', obj] + extra_postargs)
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/setuptools/_distutils/compilers/C/base.py", line 1177, in call
+             subprocess.check_call(cmd, env=macos.inject_ver(env), **kwargs)
+           File "/home/salamanca/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 408, in check_call
+             retcode = call(*popenargs, **kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+           File "/home/salamanca/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 389, in call
+             with Popen(*popenargs, **kwargs) as p:
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           File "/home/salamanca/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 1026, in __init__
+             self._execute_child(args, executable, preexec_fn, close_fds,
+           File "/home/salamanca/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 1955, in _execute_child
+             raise child_exception_type(errno_num, err_msg, err_filename)
+         FileNotFoundError: [Errno 2] No such file or directory: 'c++'
+
+         During handling of the above exception, another exception occurred:
+
+         Traceback (most recent call last):
+           File "<string>", line 11, in <module>
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/hatchling/build.py", line 83, in build_editable
+             return os.path.basename(next(builder.build(directory=wheel_directory, versions=["editable"])))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/hatchling/builders/plugin/interface.py", line 158, in build
+             build_hook.initialize(version, build_data)
+           File "/home/salamanca/dj-base/hatch_build.py", line 20, in initialize
+             extension_paths = self._build_extensions()
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+           File "/home/salamanca/dj-base/hatch_build.py", line 108, in _build_extensions
+             build_ext_cmd.run()
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 108, in run
+             _build_ext.run(self)
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 382, in run
+             self.build_extensions()
+           File "/home/salamanca/dj-base/hatch_build.py", line 70, in build_extensions
+             build_ext.build_extensions(self)
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 498, in build_extensions
+             self._build_extensions_serial()
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 524, in _build_extensions_serial
+             self.build_extension(ext)
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/setuptools/command/build_ext.py", line 273, in build_extension
+             _build_ext.build_extension(self, ext)
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/Cython/Distutils/build_ext.py", line 140, in build_extension
+             super().build_extension(ext)
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/setuptools/_distutils/command/build_ext.py", line 585, in build_extension
+             objects = self.compiler.compile(
+                       ^^^^^^^^^^^^^^^^^^^^^^
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/setuptools/_distutils/compilers/C/base.py", line 667, in compile
+             self._compile(obj, src, ext, cc_args, extra_postargs, pp_opts)
+           File "/home/salamanca/.cache/uv/builds-v0/.tmp0Kxi1S/lib/python3.11/site-packages/setuptools/_distutils/compilers/C/unix.py", line 329, in _compile
+             raise CompileError(msg)
+         distutils.compilers.C.errors.CompileError: [Errno 2] No such file or directory: 'c++'
+
+hint: Build failures usually indicate a problem with the package or the build environment

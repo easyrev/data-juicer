@@ -1,0 +1,11 @@
+2026-12-24 11:08:59,284	INFO logging.py:397 -- Registered dataset logger for dataset dataset_7_0
+2026-12-24 11:08:59,293	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_7_0. Full logs are in /tmp/ray/session_2026-12-24_11-08-55_382505_83323/logs/ray-data
+2026-12-24 11:08:59,293	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_7_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(process_batch_arrow)] -> TaskPoolMapOperator[MapBatches(compute_stats_batched)] -> TaskPoolMapOperator[MapBatches(filter_batch)]
+2026-12-24 11:08:59,303	INFO streaming_executor.py:682 -- [dataset]: A new progress UI is available. To enable, set `ray.data.DataContext.get_current().enable_rich_progress_bars = True` and `ray.data.DataContext.get_current().use_ray_tqdm = False`.
+2026-12-24 11:08:59,304	WARNING resource_manager.py:136 -- ⚠️  Ray's object store is configured to use only 3.5% of available memory (2.0GiB out of 58.8GiB total). For optimal Ray Data performance, we recommend setting the object store to at least 50% of available memory. You can do this by setting the 'object_store_memory' parameter when calling ray.init() or by setting the RAY_DEFAULT_OBJECT_STORE_MEMORY_PROPORTION environment variable.
+2026-12-24 11:09:00,054	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_7_0 execution finished in 0.76 seconds
+2026-12-24 11:09:00,088	INFO logging.py:397 -- Registered dataset logger for dataset dataset_12_0
+2026-12-24 11:09:00,091	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_12_0. Full logs are in /tmp/ray/session_2026-12-24_11-08-55_382505_83323/logs/ray-data
+2026-12-24 11:09:00,091	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_12_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(process_batch_arrow)] -> TaskPoolMapOperator[MapBatches(compute_stats_batched)] -> TaskPoolMapOperator[MapBatches(filter_batch)]
+2026-12-24 11:09:01,062	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_12_0 execution finished in 0.97 seconds
+{"tree": "dj-arrow", "shape": "emb", "op": "filter", "wall_s": 1.01, "udf_s": 0.27, "peak_worker_heap_mib": 147.05, "in_mib": 47.2, "out_mib": 47.3, "type_in": "fixed_size_list<item: float>[768]", "type_out": "fixed_size_list<item: float>[768]", "rows": 16000}

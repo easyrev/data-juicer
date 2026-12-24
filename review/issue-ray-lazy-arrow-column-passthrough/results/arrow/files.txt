@@ -1,0 +1,5 @@
+data_juicer/ops/base_op.py
+data_juicer/ops/fused_batch_executor.py
+data_juicer/ops/mapper/python_file_mapper.py
+data_juicer/ops/mapper/python_lambda_mapper.py
+tests/ops/test_base_op.py

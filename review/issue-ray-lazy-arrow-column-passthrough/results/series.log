@@ -1,0 +1,125 @@
+repros/1_dedup_healthy_wall.py: OK
+repros/1_dedup_worker_kill.py: OK
+repros/3_lance_vector_index.py: OK
+repros/3_untouched_columns.py: OK
+2026-12-24T10:55:34+00:00 pytest dedup 093cdde6866f5b48bc86e640cb1079d1f77aaf85
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========= 44 passed, 2 warnings, 5 subtests passed in 66.41s (0:01:06) =========
+[33m(raylet)[0m WARNING: 172 PYTHON worker processes have been started on node: b97cf45964308d9a373a61893df667593ad901f1170b45105995e1cd with address: 10.128.0.31. This could be a result of using a large number of actors, or due to tasks blocked in ray.get() calls (see https://github.com/ray-project/ray/issues/3644 for some discussion of workarounds).
+2026-12-24T10:56:45+00:00 pytest arrow 594175b18999005a05c0495744d09126cbefa3ce
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============= 208 passed, 1 warning, 145 subtests passed in 28.97s =============
+repros/1_dedup_healthy_wall.py: OK
+repros/1_dedup_worker_kill.py: OK
+repros/3_lance_vector_index.py: OK
+repros/3_untouched_columns.py: OK
+op=Faulty(num_proc=2,dedup_set_num=2,backend="redis",redis_address="redis://127.0.0.1:6379/15")
+2026-12-24T10:57:18+00:00 /home/salamanca/results/dedup/r1-base-kill 84cebb667bbdf770efe56dece268ee2f2c2b1c14 1_dedup_worker_kill.py kill
+{"tree": "dj-base", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 9000, "distinct_kept": 9000, "docs_lost": 1000, "dups_kept": 0, "killed": true}
+2026-12-24T10:57:28+00:00 /home/salamanca/results/dedup/r1-base-healthy 84cebb667bbdf770efe56dece268ee2f2c2b1c14 1_dedup_worker_kill.py healthy
+{"tree": "dj-base", "mode": "healthy", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": false}
+2026-12-24T10:57:39+00:00 /home/salamanca/results/dedup/r1-base-wall 84cebb667bbdf770efe56dece268ee2f2c2b1c14 1_dedup_healthy_wall.py
+{"tree": "dj-base", "rows": 400000, "median_s": 5.94, "all": [5.94, 5.76, 5.91, 6.06, 5.95], "kept": 100000}
+2026-12-24T10:58:22+00:00 /home/salamanca/results/dedup/r1-base-redis 84cebb667bbdf770efe56dece268ee2f2c2b1c14 redis_kill.py kill
+{"tree": "dj-base", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 9000, "distinct_kept": 9000, "docs_lost": 1000, "dups_kept": 0, "killed": true}
+2026-12-24T10:58:33+00:00 /home/salamanca/results/dedup/r1-dedup-kill 093cdde6866f5b48bc86e640cb1079d1f77aaf85 1_dedup_worker_kill.py kill
+{"tree": "dj-dedup", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": true}
+2026-12-24T10:58:43+00:00 /home/salamanca/results/dedup/r1-dedup-healthy 093cdde6866f5b48bc86e640cb1079d1f77aaf85 1_dedup_worker_kill.py healthy
+{"tree": "dj-dedup", "mode": "healthy", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": false}
+2026-12-24T10:58:53+00:00 /home/salamanca/results/dedup/r1-dedup-wall 093cdde6866f5b48bc86e640cb1079d1f77aaf85 1_dedup_healthy_wall.py
+{"tree": "dj-dedup", "rows": 400000, "median_s": 5.76, "all": [5.75, 6.15, 5.79, 5.76, 5.73], "kept": 100000}
+2026-12-24T10:59:35+00:00 /home/salamanca/results/dedup/r1-dedup-redis 093cdde6866f5b48bc86e640cb1079d1f77aaf85 redis_kill.py kill
+{"tree": "dj-dedup", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": true}
+2026-12-24T10:59:46+00:00 /home/salamanca/results/dedup/r2-base-kill 84cebb667bbdf770efe56dece268ee2f2c2b1c14 1_dedup_worker_kill.py kill
+{"tree": "dj-base", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 9000, "distinct_kept": 9000, "docs_lost": 1000, "dups_kept": 0, "killed": true}
+2026-12-24T10:59:56+00:00 /home/salamanca/results/dedup/r2-base-healthy 84cebb667bbdf770efe56dece268ee2f2c2b1c14 1_dedup_worker_kill.py healthy
+{"tree": "dj-base", "mode": "healthy", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": false}
+2026-12-24T11:00:06+00:00 /home/salamanca/results/dedup/r2-base-wall 84cebb667bbdf770efe56dece268ee2f2c2b1c14 1_dedup_healthy_wall.py
+{"tree": "dj-base", "rows": 400000, "median_s": 6.05, "all": [5.78, 5.82, 6.05, 6.09, 6.12], "kept": 100000}
+2026-12-24T11:00:49+00:00 /home/salamanca/results/dedup/r2-base-redis 84cebb667bbdf770efe56dece268ee2f2c2b1c14 redis_kill.py kill
+{"tree": "dj-base", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 9000, "distinct_kept": 9000, "docs_lost": 1000, "dups_kept": 0, "killed": true}
+2026-12-24T11:01:00+00:00 /home/salamanca/results/dedup/r2-dedup-kill 093cdde6866f5b48bc86e640cb1079d1f77aaf85 1_dedup_worker_kill.py kill
+{"tree": "dj-dedup", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": true}
+2026-12-24T11:01:10+00:00 /home/salamanca/results/dedup/r2-dedup-healthy 093cdde6866f5b48bc86e640cb1079d1f77aaf85 1_dedup_worker_kill.py healthy
+{"tree": "dj-dedup", "mode": "healthy", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": false}
+2026-12-24T11:01:20+00:00 /home/salamanca/results/dedup/r2-dedup-wall 093cdde6866f5b48bc86e640cb1079d1f77aaf85 1_dedup_healthy_wall.py
+{"tree": "dj-dedup", "rows": 400000, "median_s": 5.82, "all": [6.32, 5.82, 5.79, 5.66, 6.0], "kept": 100000}
+2026-12-24T11:02:03+00:00 /home/salamanca/results/dedup/r2-dedup-redis 093cdde6866f5b48bc86e640cb1079d1f77aaf85 redis_kill.py kill
+{"tree": "dj-dedup", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": true}
+2026-12-24T11:02:15+00:00 /home/salamanca/results/dedup/r3-base-kill 84cebb667bbdf770efe56dece268ee2f2c2b1c14 1_dedup_worker_kill.py kill
+{"tree": "dj-base", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 9000, "distinct_kept": 9000, "docs_lost": 1000, "dups_kept": 0, "killed": true}
+2026-12-24T11:02:26+00:00 /home/salamanca/results/dedup/r3-base-healthy 84cebb667bbdf770efe56dece268ee2f2c2b1c14 1_dedup_worker_kill.py healthy
+{"tree": "dj-base", "mode": "healthy", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": false}
+2026-12-24T11:02:36+00:00 /home/salamanca/results/dedup/r3-base-wall 84cebb667bbdf770efe56dece268ee2f2c2b1c14 1_dedup_healthy_wall.py
+{"tree": "dj-base", "rows": 400000, "median_s": 5.94, "all": [5.67, 5.88, 6.01, 5.94, 6.19], "kept": 100000}
+2026-12-24T11:03:18+00:00 /home/salamanca/results/dedup/r3-base-redis 84cebb667bbdf770efe56dece268ee2f2c2b1c14 redis_kill.py kill
+{"tree": "dj-base", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 9000, "distinct_kept": 9000, "docs_lost": 1000, "dups_kept": 0, "killed": true}
+2026-12-24T11:03:29+00:00 /home/salamanca/results/dedup/r3-dedup-kill 093cdde6866f5b48bc86e640cb1079d1f77aaf85 1_dedup_worker_kill.py kill
+{"tree": "dj-dedup", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": true}
+2026-12-24T11:03:40+00:00 /home/salamanca/results/dedup/r3-dedup-healthy 093cdde6866f5b48bc86e640cb1079d1f77aaf85 1_dedup_worker_kill.py healthy
+{"tree": "dj-dedup", "mode": "healthy", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": false}
+2026-12-24T11:03:50+00:00 /home/salamanca/results/dedup/r3-dedup-wall 093cdde6866f5b48bc86e640cb1079d1f77aaf85 1_dedup_healthy_wall.py
+{"tree": "dj-dedup", "rows": 400000, "median_s": 6.0, "all": [6.16, 6.01, 6.0, 5.99, 5.82], "kept": 100000}
+2026-12-24T11:04:34+00:00 /home/salamanca/results/dedup/r3-dedup-redis 093cdde6866f5b48bc86e640cb1079d1f77aaf85 redis_kill.py kill
+{"tree": "dj-dedup", "mode": "kill", "rows_in": 20000, "distinct_expected": 10000, "rows_kept": 10000, "distinct_kept": 10000, "docs_lost": 0, "dups_kept": 0, "killed": true}
+2026-12-24T11:04:45+00:00 /home/salamanca/results/arrow/r1-base-emb-mapper 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py emb mapper
+{"tree": "dj-base", "shape": "emb", "op": "mapper", "wall_s": 2.85, "udf_s": 3.73, "peak_worker_heap_mib": 184.52, "in_mib": 47.2, "out_mib": 94.1, "type_in": "fixed_size_list<item: float>[768]", "type_out": "list<item: double>", "rows": 16000}
+2026-12-24T11:04:56+00:00 /home/salamanca/results/arrow/r1-base-emb-filter 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py emb filter
+{"tree": "dj-base", "shape": "emb", "op": "filter", "wall_s": 5.55, "udf_s": 4.05, "peak_worker_heap_mib": 186.43, "in_mib": 47.2, "out_mib": 94.2, "type_in": "fixed_size_list<item: float>[768]", "type_out": "list<item: double>", "rows": 16000}
+2026-12-24T11:05:10+00:00 /home/salamanca/results/arrow/r1-base-blob-mapper 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py blob mapper
+{"tree": "dj-base", "shape": "blob", "op": "mapper", "wall_s": 0.59, "udf_s": 0.82, "peak_worker_heap_mib": 558.79, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:05:19+00:00 /home/salamanca/results/arrow/r1-base-blob-filter 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py blob filter
+{"tree": "dj-base", "shape": "blob", "op": "filter", "wall_s": 0.84, "udf_s": 0.99, "peak_worker_heap_mib": 561.09, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:05:29+00:00 /home/salamanca/results/arrow/r1-base-lance 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_lance_vector_index.py
+{"tree": "dj-base", "emb_type": "list<item: double>", "bytes_mib": 1.93, "index": "TypeError: Vector column emb must be FixedSizeListArray 1-dimensional FixedShapeTensorArray, got list<item: double>"}
+2026-12-24T11:05:37+00:00 /home/salamanca/results/arrow/r1-arrow-emb-mapper 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py emb mapper
+{"tree": "dj-arrow", "shape": "emb", "op": "mapper", "wall_s": 0.84, "udf_s": 0.05, "peak_worker_heap_mib": 141.12, "in_mib": 47.2, "out_mib": 47.2, "type_in": "fixed_size_list<item: float>[768]", "type_out": "fixed_size_list<item: float>[768]", "rows": 16000}
+2026-12-24T11:05:46+00:00 /home/salamanca/results/arrow/r1-arrow-emb-filter 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py emb filter
+{"tree": "dj-arrow", "shape": "emb", "op": "filter", "wall_s": 0.98, "udf_s": 0.26, "peak_worker_heap_mib": 147.11, "in_mib": 47.2, "out_mib": 47.3, "type_in": "fixed_size_list<item: float>[768]", "type_out": "fixed_size_list<item: float>[768]", "rows": 16000}
+2026-12-24T11:05:55+00:00 /home/salamanca/results/arrow/r1-arrow-blob-mapper 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py blob mapper
+{"tree": "dj-arrow", "shape": "blob", "op": "mapper", "wall_s": 0.16, "udf_s": 0.01, "peak_worker_heap_mib": 141.37, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:06:03+00:00 /home/salamanca/results/arrow/r1-arrow-blob-filter 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py blob filter
+{"tree": "dj-arrow", "shape": "blob", "op": "filter", "wall_s": 0.46, "udf_s": 0.24, "peak_worker_heap_mib": 337.04, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:06:13+00:00 /home/salamanca/results/arrow/r1-arrow-lance 594175b18999005a05c0495744d09126cbefa3ce 3_lance_vector_index.py
+{"tree": "dj-arrow", "emb_type": "fixed_size_list<item: float>[64]", "bytes_mib": 0.98, "index": "ok"}
+2026-12-24T11:06:21+00:00 /home/salamanca/results/arrow/r2-base-emb-mapper 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py emb mapper
+{"tree": "dj-base", "shape": "emb", "op": "mapper", "wall_s": 2.86, "udf_s": 3.71, "peak_worker_heap_mib": 184.57, "in_mib": 47.2, "out_mib": 94.1, "type_in": "fixed_size_list<item: float>[768]", "type_out": "list<item: double>", "rows": 16000}
+2026-12-24T11:06:32+00:00 /home/salamanca/results/arrow/r2-base-emb-filter 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py emb filter
+{"tree": "dj-base", "shape": "emb", "op": "filter", "wall_s": 5.57, "udf_s": 4.07, "peak_worker_heap_mib": 186.48, "in_mib": 47.2, "out_mib": 94.2, "type_in": "fixed_size_list<item: float>[768]", "type_out": "list<item: double>", "rows": 16000}
+2026-12-24T11:06:45+00:00 /home/salamanca/results/arrow/r2-base-blob-mapper 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py blob mapper
+{"tree": "dj-base", "shape": "blob", "op": "mapper", "wall_s": 0.55, "udf_s": 0.78, "peak_worker_heap_mib": 558.76, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:06:54+00:00 /home/salamanca/results/arrow/r2-base-blob-filter 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py blob filter
+{"tree": "dj-base", "shape": "blob", "op": "filter", "wall_s": 0.85, "udf_s": 0.99, "peak_worker_heap_mib": 561.21, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:07:04+00:00 /home/salamanca/results/arrow/r2-base-lance 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_lance_vector_index.py
+{"tree": "dj-base", "emb_type": "list<item: double>", "bytes_mib": 1.93, "index": "TypeError: Vector column emb must be FixedSizeListArray 1-dimensional FixedShapeTensorArray, got list<item: double>"}
+2026-12-24T11:07:12+00:00 /home/salamanca/results/arrow/r2-arrow-emb-mapper 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py emb mapper
+{"tree": "dj-arrow", "shape": "emb", "op": "mapper", "wall_s": 0.84, "udf_s": 0.05, "peak_worker_heap_mib": 141.17, "in_mib": 47.2, "out_mib": 47.2, "type_in": "fixed_size_list<item: float>[768]", "type_out": "fixed_size_list<item: float>[768]", "rows": 16000}
+2026-12-24T11:07:21+00:00 /home/salamanca/results/arrow/r2-arrow-emb-filter 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py emb filter
+{"tree": "dj-arrow", "shape": "emb", "op": "filter", "wall_s": 1.0, "udf_s": 0.26, "peak_worker_heap_mib": 147.1, "in_mib": 47.2, "out_mib": 47.3, "type_in": "fixed_size_list<item: float>[768]", "type_out": "fixed_size_list<item: float>[768]", "rows": 16000}
+2026-12-24T11:07:30+00:00 /home/salamanca/results/arrow/r2-arrow-blob-mapper 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py blob mapper
+{"tree": "dj-arrow", "shape": "blob", "op": "mapper", "wall_s": 0.16, "udf_s": 0.01, "peak_worker_heap_mib": 141.34, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:07:38+00:00 /home/salamanca/results/arrow/r2-arrow-blob-filter 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py blob filter
+{"tree": "dj-arrow", "shape": "blob", "op": "filter", "wall_s": 0.44, "udf_s": 0.23, "peak_worker_heap_mib": 337.18, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:07:47+00:00 /home/salamanca/results/arrow/r2-arrow-lance 594175b18999005a05c0495744d09126cbefa3ce 3_lance_vector_index.py
+{"tree": "dj-arrow", "emb_type": "fixed_size_list<item: float>[64]", "bytes_mib": 0.98, "index": "ok"}
+2026-12-24T11:07:55+00:00 /home/salamanca/results/arrow/r3-base-emb-mapper 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py emb mapper
+{"tree": "dj-base", "shape": "emb", "op": "mapper", "wall_s": 2.83, "udf_s": 3.69, "peak_worker_heap_mib": 184.29, "in_mib": 47.2, "out_mib": 94.1, "type_in": "fixed_size_list<item: float>[768]", "type_out": "list<item: double>", "rows": 16000}
+2026-12-24T11:08:06+00:00 /home/salamanca/results/arrow/r3-base-emb-filter 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py emb filter
+{"tree": "dj-base", "shape": "emb", "op": "filter", "wall_s": 5.49, "udf_s": 4.03, "peak_worker_heap_mib": 186.39, "in_mib": 47.2, "out_mib": 94.2, "type_in": "fixed_size_list<item: float>[768]", "type_out": "list<item: double>", "rows": 16000}
+2026-12-24T11:08:19+00:00 /home/salamanca/results/arrow/r3-base-blob-mapper 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py blob mapper
+{"tree": "dj-base", "shape": "blob", "op": "mapper", "wall_s": 0.54, "udf_s": 0.77, "peak_worker_heap_mib": 558.7, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:08:28+00:00 /home/salamanca/results/arrow/r3-base-blob-filter 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_untouched_columns.py blob filter
+{"tree": "dj-base", "shape": "blob", "op": "filter", "wall_s": 0.82, "udf_s": 0.96, "peak_worker_heap_mib": 561.15, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:08:37+00:00 /home/salamanca/results/arrow/r3-base-lance 84cebb667bbdf770efe56dece268ee2f2c2b1c14 3_lance_vector_index.py
+{"tree": "dj-base", "emb_type": "list<item: double>", "bytes_mib": 1.93, "index": "TypeError: Vector column emb must be FixedSizeListArray 1-dimensional FixedShapeTensorArray, got list<item: double>"}
+2026-12-24T11:08:45+00:00 /home/salamanca/results/arrow/r3-arrow-emb-mapper 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py emb mapper
+{"tree": "dj-arrow", "shape": "emb", "op": "mapper", "wall_s": 0.82, "udf_s": 0.04, "peak_worker_heap_mib": 141.27, "in_mib": 47.2, "out_mib": 47.2, "type_in": "fixed_size_list<item: float>[768]", "type_out": "fixed_size_list<item: float>[768]", "rows": 16000}
+2026-12-24T11:08:54+00:00 /home/salamanca/results/arrow/r3-arrow-emb-filter 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py emb filter
+{"tree": "dj-arrow", "shape": "emb", "op": "filter", "wall_s": 1.01, "udf_s": 0.27, "peak_worker_heap_mib": 147.05, "in_mib": 47.2, "out_mib": 47.3, "type_in": "fixed_size_list<item: float>[768]", "type_out": "fixed_size_list<item: float>[768]", "rows": 16000}
+2026-12-24T11:09:03+00:00 /home/salamanca/results/arrow/r3-arrow-blob-mapper 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py blob mapper
+{"tree": "dj-arrow", "shape": "blob", "op": "mapper", "wall_s": 0.15, "udf_s": 0.01, "peak_worker_heap_mib": 141.51, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:09:11+00:00 /home/salamanca/results/arrow/r3-arrow-blob-filter 594175b18999005a05c0495744d09126cbefa3ce 3_untouched_columns.py blob filter
+{"tree": "dj-arrow", "shape": "blob", "op": "filter", "wall_s": 0.44, "udf_s": 0.23, "peak_worker_heap_mib": 337.18, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}
+2026-12-24T11:09:20+00:00 /home/salamanca/results/arrow/r3-arrow-lance 594175b18999005a05c0495744d09126cbefa3ce 3_lance_vector_index.py
+{"tree": "dj-arrow", "emb_type": "fixed_size_list<item: float>[64]", "bytes_mib": 0.98, "index": "ok"}

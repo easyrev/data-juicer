@@ -1,0 +1,11 @@
+2026-12-24 11:06:51,379	INFO logging.py:397 -- Registered dataset logger for dataset dataset_5_0
+2026-12-24 11:06:51,389	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_5_0. Full logs are in /tmp/ray/session_2026-12-24_11-06-46_859420_69793/logs/ray-data
+2026-12-24 11:06:51,389	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_5_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(process_batched)]
+2026-12-24 11:06:51,393	INFO streaming_executor.py:682 -- [dataset]: A new progress UI is available. To enable, set `ray.data.DataContext.get_current().enable_rich_progress_bars = True` and `ray.data.DataContext.get_current().use_ray_tqdm = False`.
+2026-12-24 11:06:51,395	WARNING resource_manager.py:136 -- ⚠️  Ray's object store is configured to use only 3.5% of available memory (2.0GiB out of 59.0GiB total). For optimal Ray Data performance, we recommend setting the object store to at least 50% of available memory. You can do this by setting the 'object_store_memory' parameter when calling ray.init() or by setting the RAY_DEFAULT_OBJECT_STORE_MEMORY_PROPORTION environment variable.
+2026-12-24 11:06:52,063	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_5_0 execution finished in 0.67 seconds
+2026-12-24 11:06:52,110	INFO logging.py:397 -- Registered dataset logger for dataset dataset_8_0
+2026-12-24 11:06:52,113	INFO streaming_executor.py:174 -- Starting execution of Dataset dataset_8_0. Full logs are in /tmp/ray/session_2026-12-24_11-06-46_859420_69793/logs/ray-data
+2026-12-24 11:06:52,113	INFO streaming_executor.py:175 -- Execution plan of Dataset dataset_8_0: InputDataBuffer[Input] -> TaskPoolMapOperator[MapBatches(process_batched)]
+2026-12-24 11:06:52,637	INFO streaming_executor.py:300 -- ✔️  Dataset dataset_8_0 execution finished in 0.52 seconds
+{"tree": "dj-base", "shape": "blob", "op": "mapper", "wall_s": 0.55, "udf_s": 0.78, "peak_worker_heap_mib": 558.76, "in_mib": 192.0, "out_mib": 192.0, "type_in": "list<item: binary>", "type_out": "list<item: binary>", "rows": 768}

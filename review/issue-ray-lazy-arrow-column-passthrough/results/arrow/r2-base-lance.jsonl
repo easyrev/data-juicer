@@ -1,0 +1,1 @@
+{"tree": "dj-base", "emb_type": "list<item: double>", "bytes_mib": 1.93, "index": "TypeError: Vector column emb must be FixedSizeListArray 1-dimensional FixedShapeTensorArray, got list<item: double>"}
